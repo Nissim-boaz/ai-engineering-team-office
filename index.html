@@ -426,7 +426,9 @@ const dur = (ms) => { const s = Math.round(ms/1000); return s < 60 ? `${s}s` : s
 const tsOf = (ev) => new Date(ev.ts).getTime() || Date.now();
 const fatigueOf = (a) => Math.min(100, Math.round(a.context / CONTEXT_LIMIT * 100));
 const fatColor = (p) => p < 50 ? "#21c48a" : p < 80 ? "#f5a524" : "#ff5d5d";
-const isRTL = (s) => /[֐-׿؀-ۿ]/.test(s || "");
+// a session that went quiet for 30 min is over, not "waiting for you"
+const isStale = () => !S.done && S.live && S.tLast > 0 && Date.now() - S.tLast > 30 * 60000;
+const isRTL =(s) => /[֐-׿؀-ۿ]/.test(s || "");
 
 // ------------------------------------------------------------------ build the office
 function buildStatic(){
@@ -534,7 +536,8 @@ function applyEvent(ev, animate){
     case "idle":
       for (const k in A){ if (k !== "lead") setAct(k, "idle", "At desk"); A[k].opus = false; }
       if (ev.target === "user") S.lastToBoss = ev.detail;
-      if (S.verdict === "PASS" || (S.hadDelegate && S.phase >= 3 && S.verdict !== "FAIL")){
+      // after the team has worked, the Lead stopping means it delivered (unless QA's last word was FAIL)
+      if (S.verdict === "PASS" || (S.hadDelegate && S.verdict !== "FAIL")){
         S.done = true; S.phase = 4; S.doneDur = t - S.t0 - S.waitMs; setAct("lead", "idle", "Assignment delivered");
         for (const k in A) flashMood(k, "pleased", 8000);
       } else { S.waiting = true; S.waitFrom = S.waitFrom || t; setAct("lead", "waiting", S.hadDelegate ? "Paused, waiting for you" : "Waiting for your answers"); }
@@ -632,8 +635,8 @@ function render(){
   }
   $("#leds").classList.toggle("qa-testing", A.qa.status === "working" && /test|lint/i.test(A.qa.activity));
   $("#devdesk").classList.toggle("dev-coding", A.developer.status === "working");
-  $("#inbox").classList.toggle("waiting", S.waiting);
-  $("#banner").classList.toggle("show", S.waiting);
+  $("#inbox").classList.toggle("waiting", S.waiting && !isStale());
+  $("#banner").classList.toggle("show", S.waiting && !isStale());
   PHASES.forEach((_, i) => { const r = $("#kb"+i); r.classList.toggle("now", i === S.phase && !S.done); r.classList.toggle("done", i < S.phase || S.done); });
   $("#phases").innerHTML = PHASES.map((p, i) => `<div class="phase ${i === S.phase && !S.done ? "now" : (i < S.phase || S.done) ? "done" : ""}">${p}</div>`).join("");
 
@@ -691,6 +694,7 @@ function tick(){
   $("#barFill").style.width = Math.round(p * 100) + "%";
   if (!S.t0){ big.textContent = "--:--"; lbl.textContent = "No assignment yet"; return; }
   if (S.done){ big.textContent = mmss(S.doneDur); lbl.textContent = "Delivered · total working time"; return; }
+  if (isStale()){ big.textContent = "IDLE"; lbl.textContent = `No activity since ${hhmm(S.tLast)}`; return; }
   if (S.waiting){ big.textContent = "PAUSED"; lbl.textContent = "Waiting for your reply · clock stopped"; return; }
   if (!S.finishAt){ big.textContent = "--:--"; lbl.textContent = "Estimating after the first handoff…"; return; }
   const left = S.finishAt - (S.live ? Date.now() : S.tLast);
@@ -699,7 +703,7 @@ function tick(){
 }
 function setFilter(id){ S.filter = S.filter === id ? null : id; render(); }
 function renderSessions(){
-  const list = [...S.sessions.values()].sort((a, b) => b.firstId - a.firstId);
+  const list = [...S.sessions.values()].filter(s => s.real).sort((a, b) => b.firstId - a.firstId);
   $("#sess").innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(clip(s.task || "Session " + s.id.slice(0, 6), 42))} · ${hhmm(s.ts)}</option>`).join("") || `<option>No assignments yet</option>`;
   if (S.current) $("#sess").value = S.current;
 }
@@ -710,10 +714,13 @@ function ingest(newEvents, animateNew){
   for (const ev of newEvents){
     S.events.push(ev);
     let s = S.sessions.get(ev.session);
-    if (!s){ s = {id:ev.session, task:ev.task, ts:ev.ts, firstId:ev._n}; S.sessions.set(ev.session, s);
-      if (S.follow && S.current !== ev.session){ S.current = ev.session; switched = true; } }
+    if (!s){ s = {id:ev.session, task:ev.task, ts:ev.ts, firstId:ev._n, real:false}; S.sessions.set(ev.session, s); }
     if (ev.task) s.task = ev.task;
-    if (ev.session === S.current && !switched) applyEvent(ev, animateNew);
+    // a session counts once the boss sent a task or the Lead delegated; test pings stay hidden
+    const wasReal = s.real;
+    if (ev.kind === "prompt" || ev.kind === "delegate") s.real = true;
+    if (s.real && !wasReal && S.follow && S.current !== s.id){ S.current = s.id; switched = true; }
+    else if (ev.session === S.current && !switched) applyEvent(ev, animateNew);
   }
   if (switched) rebuildCurrent();
   if (animateNew) S.live = true;
@@ -821,7 +828,7 @@ function start(){
 }
 
 // ------------------------------------------------------------------ UI wiring
-$("#sess").onchange = (e) => { S.current = e.target.value; const newest = [...S.sessions.values()].sort((a, b) => b.firstId - a.firstId)[0]; S.follow = !!newest && newest.id === S.current; rebuildCurrent(); render(); };
+$("#sess").onchange = (e) => { S.current = e.target.value; const newest = [...S.sessions.values()].filter(s => s.real).sort((a, b) => b.firstId - a.firstId)[0]; S.follow = !!newest && newest.id === S.current; rebuildCurrent(); render(); };
 $("#showTools").onchange = (e) => { S.showTools = e.target.checked; render(); };
 const dlg = $("#settings"), form = $("#settingsForm");
 function syncFields(){ const v = $("#srcSel").value; $("#sbFields").style.display = v === "supabase" ? "" : "none"; $("#lfFields").style.display = v === "local" ? "" : "none"; }
