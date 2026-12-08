@@ -306,10 +306,15 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
       <p class="hint" style="margin-top:8px">Saved only in this browser. Never put it in a public repository.</p>
     </div>
     <div id="lfFields"><label>Events file path <input name="localPath" placeholder="../.team-events.jsonl"></label></div>
+    <div id="phoneBox" style="display:none;text-align:center">
+      <p class="hint" style="margin:6px 0 10px">Open on your phone: scan with the iPhone camera</p>
+      <div id="qr" style="display:inline-block;background:#fff;padding:10px;border-radius:12px"></div>
+    </div>
     <div class="row"><button class="ghost" value="cancel" formnovalidate>Cancel</button><button class="primary" value="save">Save</button></div>
   </form>
 </dialog>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script>
 "use strict";
 // ------------------------------------------------------------------ team & map
@@ -598,6 +603,15 @@ const norm = (e) => ({...e, _n: ++seq, ts: e.ts || e.created_at || new Date().to
 // ------------------------------------------------------------------ sources
 const CFG_KEY = "teamOffice.cfg";
 const cfg = Object.assign({source:"demo", url:"", key:"", localPath:"../.team-events.jsonl"}, JSON.parse(localStorage.getItem(CFG_KEY) || "{}"));
+const PUBLIC_URL = "https://nissim-boaz.github.io/ai-engineering-team-office/";
+try { // one-tap connect: a link or QR carrying #u=<url>&k=<publishable key>
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get("u") && h.get("k")){
+    Object.assign(cfg, {source:"supabase", url:h.get("u"), key:h.get("k")});
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+    history.replaceState(null, "", location.pathname);
+  }
+} catch {}
 const qp = new URLSearchParams(location.search); if (qp.has("demo")) cfg.source = "demo";
 let timer = null, demoRun = 0;
 function setLive(state, text){ const l = $("#live"); l.className = "live " + state; $("#liveText").textContent = text; }
@@ -693,7 +707,15 @@ $("#sess").onchange = (e) => { S.current = e.target.value; const newest = [...S.
 $("#showTools").onchange = (e) => { S.showTools = e.target.checked; render(); };
 const dlg = $("#settings"), form = $("#settingsForm");
 function syncFields(){ const v = $("#srcSel").value; $("#sbFields").style.display = v === "supabase" ? "" : "none"; $("#lfFields").style.display = v === "local" ? "" : "none"; }
-$("#openSettings").onclick = () => { form.source.value = cfg.source; form.url.value = cfg.url; form.key.value = cfg.key; form.localPath.value = cfg.localPath; syncFields(); dlg.showModal(); };
+function renderQR(){
+  const box = $("#phoneBox"), qr = $("#qr");
+  const ok = cfg.url && cfg.key && window.QRCode;
+  box.style.display = ok ? "" : "none";
+  if (!ok) return;
+  qr.innerHTML = "";
+  new QRCode(qr, {text: `${PUBLIC_URL}#u=${encodeURIComponent(cfg.url)}&k=${encodeURIComponent(cfg.key)}`, width: 180, height: 180});
+}
+$("#openSettings").onclick = () => { form.source.value = cfg.source; form.url.value = cfg.url; form.key.value = cfg.key; form.localPath.value = cfg.localPath; syncFields(); renderQR(); dlg.showModal(); };
 $("#srcSel").onchange = syncFields;
 dlg.addEventListener("close", () => {
   if (dlg.returnValue !== "save") return;
