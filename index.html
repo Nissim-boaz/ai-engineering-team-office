@@ -609,7 +609,8 @@ try { // one-tap connect: a link or QR carrying #u=<url>&k=<publishable key>
   if (h.get("u") && h.get("k")){
     Object.assign(cfg, {source:"supabase", url:h.get("u"), key:h.get("k")});
     localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-    history.replaceState(null, "", location.pathname);
+    // The link is kept in the address bar on purpose: a Home Screen icon saved from it
+    // gets its own storage on iPhone, so it must carry the connection itself.
   }
 } catch {}
 const qp = new URLSearchParams(location.search); if (qp.has("demo")) cfg.source = "demo";
