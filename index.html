@@ -848,6 +848,18 @@ dlg.addEventListener("close", () => {
 document.addEventListener("visibilitychange", () => { if (!document.hidden && cfg.source !== "demo"){ clearTimeout(timer); startPolling(cfg.source === "local" ? pollLocal : pollSupabase, cfg.source === "local" ? "live · Mac" : "live"); } });
 setInterval(() => { tick(); if (S.live) render(); }, 1000);
 
+// self-update: phones keep an old copy of the page, so reload when a newer build is online
+const BUILD = "2026-12-08.3";
+async function checkUpdate(){
+  try {
+    const html = await (await fetch(location.pathname + "?v=" + Date.now(), {cache:"no-store"})).text();
+    const m = html.match(/const BUILD = "([^"]+)"/);
+    if (m && m[1] !== BUILD) location.reload();
+  } catch {}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
+setInterval(checkUpdate, 5 * 60000); checkUpdate();
+
 resetAgents(); buildStatic(); start();
 }
 </script>
