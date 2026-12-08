@@ -274,7 +274,7 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
   <aside>
     <section class="sec">
       <h3>Current assignment</h3>
-      <div class="task-title" id="taskTitle">—</div>
+      <div class="task-title" id="taskTitle" dir="auto">—</div>
       <div class="meta" id="taskMeta"></div>
       <div class="phases" id="phases"></div>
     </section>
@@ -533,7 +533,7 @@ function render(){
     return `<div class="card ${S.filter===id?"sel":""}" data-id="${id}">
       <div class="av" style="background:${a.hex}">${a.init}<b class="${st}"></b></div>
       <div style="min-width:0"><div class="nm">${a.name} <span class="badge ${s.opus?"opus":""}">${esc(s.opus?"opus":s.model)}</span></div>
-        <div class="act" title="${esc(s.activity)}">${esc(s.activity)}</div></div>
+        <div class="act" dir="auto" title="${esc(s.activity)}">${esc(s.activity)}</div></div>
       <div class="tok">${s.tokens ? "~"+fmtTok(s.tokens)+"<br>tokens" : ""}</div></div>`;
   }).join("");
   $("#roster").querySelectorAll(".card").forEach(c => c.onclick = () => setFilter(c.dataset.id));
@@ -567,7 +567,7 @@ function render(){
     const opus = /opus/i.test(e.model||"") ? ` <span class="badge opus">opus</span>` : "";
     const verb = {question:"asks", verdict:"verdict", report:"reports", delegate:"", waiting:"needs you", idle:""}[e.kind] ?? "";
     return `<li class="${cls}"><span class="t">${hhmm(e.ts)}</span><div><span class="who" style="color:${color(e.agent)}">${esc(label(e.agent))}</span>${arrow}${opus}
-      <div class="d">${verb?`<span style="color:var(--muted)">${verb}: </span>`:""}${esc(e.detail)}</div></div></li>`;
+      <div class="d" dir="auto">${verb?`<span style="color:var(--muted)">${verb}: </span>`:""}${esc(e.detail)}</div></div></li>`;
   }).join("") : `<li class="empty">Nothing here yet. Send the Lead a task from your phone or Mac.</li>`;
 }
 function setFilter(id){ S.filter = S.filter === id ? null : id; render(); }
