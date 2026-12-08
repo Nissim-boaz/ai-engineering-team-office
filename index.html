@@ -17,67 +17,84 @@
   --bg:#0b0f17; --panel:#111722; --panel2:#161d2a; --line:#232c3b; --text:#e6ebf3; --muted:#8b96a8;
   --lead:#f5a524; --architect:#9b7bff; --developer:#3b9bff; --qa:#21c48a; --user:#ff5fa2; --opus:#d08bff;
   --ok:#21c48a; --bad:#ff5d5d; --warn:#f5a524;
-  --radius:14px;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
-  font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;
-  -webkit-font-smoothing:antialiased}
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button,select,input{font:inherit;color:inherit}
-.app{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100vh;height:100dvh}
-header.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 18px;
-  padding-top:max(12px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:rgba(11,15,23,.9);
-  backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
-.app{grid-template-rows:auto minmax(0,1fr)}
-.brand{font-weight:700;letter-spacing:.2px;font-size:15px}
-.live{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;padding:3px 9px;
-  border:1px solid var(--line);border-radius:99px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+header.top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:12px 18px;padding-top:max(12px,env(safe-area-inset-top));
+  border-bottom:1px solid var(--line);background:rgba(11,15,23,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;font-size:15px}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;padding:3px 9px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
 .live i{width:7px;height:7px;border-radius:50%;background:var(--muted)}
-.live.on i{background:var(--ok);box-shadow:0 0 0 0 rgba(33,196,138,.6);animation:ping 1.8s infinite}
+.live.on i{background:var(--ok);animation:ping 1.8s infinite}
 .live.err i{background:var(--bad)}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(33,196,138,.55)}100%{box-shadow:0 0 0 8px rgba(33,196,138,0)}}
 .spacer{flex:1}
 select.sess{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 8px;max-width:280px}
 .iconbtn{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 10px;cursor:pointer}
-.iconbtn:hover{border-color:#36425a}
 
 .stage{position:relative;overflow:auto;padding:16px}
 .stage svg{width:100%;height:auto;display:block;max-height:calc(100dvh - 110px);margin:0 auto}
-.banner{display:none;position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:3;
-  background:#2a1b08;border:1px solid #6b4511;color:#ffd28a;padding:8px 14px;border-radius:99px;font-weight:600;
-  box-shadow:0 8px 30px rgba(0,0,0,.4)}
-.banner.show{display:block;animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(245,165,36,.15)}}
+.banner{display:none;position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:3;background:#2a1b08;border:1px solid #6b4511;
+  color:#ffd28a;padding:8px 14px;border-radius:99px;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.4);white-space:nowrap}
+.banner.show{display:block}
 
 aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;display:flex;flex-direction:column}
 .sec{padding:16px 18px;border-bottom:1px solid var(--line)}
 .sec h3{margin:0 0 10px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* mission card */
 .task-title{font-size:16px;font-weight:650;line-height:1.3}
-.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--muted);font-size:12px}
-.chip{border:1px solid var(--line);border-radius:99px;padding:2px 8px;background:var(--panel2)}
+.eta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:10px;margin-top:14px}
+.eta .big{font:700 34px/1 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.eta .lbl{font-size:12px;color:var(--muted);margin-top:4px}
+.eta .pct{font:600 20px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);text-align:right}
+.bar{height:8px;border-radius:99px;background:#1c2433;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#3b9bff,#21c48a);transition:width .8s}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:12px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:2px 8px;background:var(--panel2);white-space:nowrap}
 .phases{display:flex;gap:4px;margin-top:12px}
 .phase{flex:1;text-align:center;font-size:11px;padding:5px 0;border-radius:7px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
 .phase.done{color:var(--text);border-color:#2b3a52}
 .phase.now{background:#1d2a40;color:#fff;border-color:#3b9bff}
 
+/* right-now board */
+.board{background:#0a0e15;border:1px solid #1d2635;border-radius:12px;padding:10px 12px;font-size:13px}
+.board .row{display:grid;grid-template-columns:10px 82px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed #1a2230}
+.board .row:last-child{border-bottom:0}
+.board .dot{width:8px;height:8px;border-radius:50%;background:#3a4456}
+.board .dot.on{background:var(--ok);box-shadow:0 0 8px rgba(33,196,138,.7)}
+.board .dot.wait{background:var(--warn);box-shadow:0 0 8px rgba(245,165,36,.7)}
+.board .who{font-weight:650}
+.board .what{color:#cfd6e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board .since{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.tome{margin-top:10px;padding:10px 12px;border-radius:12px;background:#151c29;border:1px solid var(--line);font-size:13px}
+.tome b{color:var(--lead)}
+
+/* roster */
 .roster{display:flex;flex-direction:column;gap:8px}
-.card{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;
-  background:var(--panel2);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
+.card{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}
 .card:hover,.card.sel{border-color:#3a4863}
-.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#0b0f17;font-size:13px;position:relative}
-.av b{position:absolute;right:-2px;bottom:-2px;width:11px;height:11px;border-radius:50%;border:2px solid var(--panel2);background:#566176}
-.av b.working{background:var(--ok)} .av b.waiting{background:var(--warn)} .av b.walking{background:#3b9bff}
+.av{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;position:relative;overflow:hidden;background:#0e131c}
+.av svg{width:38px;height:38px}
+.av b{position:absolute;right:2px;bottom:2px;width:9px;height:9px;border-radius:50%;border:2px solid var(--panel2);background:#566176}
+.av b.working{background:var(--ok)} .av b.waiting{background:var(--warn)}
 .card .nm{font-weight:600;display:flex;gap:6px;align-items:center}
-.card .act{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.card .act{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .badge{font-size:10px;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.badge.opus{color:var(--opus);border-color:#5b3a7a;background:#22153033}
+.badge.opus{color:var(--opus);border-color:#5b3a7a}
+.fat{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:var(--muted)}
+.fat .m{flex:1;height:5px;border-radius:99px;background:#1c2433;overflow:hidden;max-width:150px}
+.fat .m i{display:block;height:100%;border-radius:99px}
 .tok{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
 
+/* feed */
 .feedhead{display:flex;align-items:center;gap:8px}
 .feedhead label{margin-left:auto;font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
-.feed{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.feed{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
 .feed li{display:grid;grid-template-columns:44px 1fr;gap:8px;padding:7px 6px;border-radius:8px;font-size:13px}
-.feed li:hover{background:var(--panel2)}
 .feed .t{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
 .feed .who{font-weight:600}
 .feed .d{color:#c6cedb}
@@ -90,44 +107,26 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog form{padding:20px;display:flex;flex-direction:column;gap:12px}
 dialog h2{margin:0;font-size:17px}
 dialog label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
-dialog input,dialog select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--text)}
+dialog input,dialog select{background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 10px;color:var(--text);font-size:16px}
 dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 dialog .primary{background:#3b9bff;border:0;border-radius:9px;padding:9px 14px;font-weight:600;cursor:pointer;color:#fff}
 dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:9px;padding:9px 14px;cursor:pointer}
 .hint{font-size:12px;color:var(--muted);margin:0}
 
-/* SVG office */
+/* office svg */
 .wall{fill:none;stroke:#2c3649;stroke-width:6;stroke-linecap:round}
-.room{stroke:none}
 .roomlabel{font-size:13px;font-weight:700;letter-spacing:1.6px;fill:#6f7b91}
 .roomsub{font-size:11px;fill:#4e596c;letter-spacing:.4px}
 .desk{fill:#2a3242;stroke:#384257;stroke-width:1.5}
 .screen{fill:#0d1422;stroke:#3a465e;stroke-width:1.2}
 .plant{fill:#1f6b48}
-.agent{cursor:pointer}
-.agent .body{transition:transform .25s}
-.agent.walking .bob{animation:bob .38s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-2.5px)}}
-.ring{fill:none;stroke-width:3;opacity:0;transition:opacity .3s}
-.agent.working .ring{opacity:1;stroke-dasharray:10 7;animation:spin 2.2s linear infinite}
-.agent.waiting .ring{opacity:1;stroke:var(--warn)!important;animation:blink 1s infinite}
-@keyframes spin{to{stroke-dashoffset:-34}}
-@keyframes blink{50%{opacity:.25}}
-.nametag{font-size:15px;font-weight:650;fill:#dfe5ef;text-anchor:middle;paint-order:stroke;stroke:#0b0f17;stroke-width:4px}
-.bubble{opacity:0;transition:opacity .25s}
-.bubble.show{opacity:1}
-.bubble rect{fill:#f4f7fb;stroke:none}
-.bubble text{font-size:14px;fill:#111827;font-weight:550}
-.bubble.q rect{fill:#ffe4b0} .bubble.pass rect{fill:#b8f5dc} .bubble.fail rect{fill:#ffc9c9}
-.card-carry{opacity:0;transition:opacity .2s}
-.carrying .card-carry{opacity:1}
+.codeline{fill:#2e4a72}
+.dev-coding .codeline{animation:code 1.2s linear infinite}
+@keyframes code{50%{opacity:1}0%,100%{opacity:.25}}
 .led{fill:#1b2a22}
 .qa-testing .led{animation:led .5s steps(2) infinite}
 .qa-testing .led:nth-child(3n){animation-delay:.15s}.qa-testing .led:nth-child(4n){animation-delay:.3s}
 @keyframes led{0%{fill:#21c48a}100%{fill:#1b2a22}}
-.codeline{fill:#2e4a72}
-.dev-coding .codeline{animation:code 1.2s linear infinite}
-@keyframes code{0%{opacity:.25}50%{opacity:1}100%{opacity:.25}}
 .kb-row rect{fill:#1a2231;stroke:#2c3649}
 .kb-row.now rect{fill:#1d2a40;stroke:#3b9bff}
 .kb-row.done rect{fill:#18261f;stroke:#2f5a45}
@@ -135,15 +134,45 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
 .kb-row.now text{fill:#fff}
 .inbox-glow{opacity:0}
 .inbox.waiting .inbox-glow{animation:blink 1s infinite;opacity:1}
+@keyframes blink{50%{opacity:.25}}
+
+/* people */
+.agent{cursor:pointer}
+.agent .fig{transition:transform .2s}
+.agent.left .fig{transform:scaleX(-1)}
+.leg,.arm{transform-origin:0 0}
+.agent.walking .legL,.agent.walking .armR{animation:swingA .42s ease-in-out infinite alternate}
+.agent.walking .legR,.agent.walking .armL{animation:swingB .42s ease-in-out infinite alternate}
+@keyframes swingA{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes swingB{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.agent.walking .body{animation:bob .21s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-1.6px)}}
+.agent.working:not(.walking) .armL{animation:type .35s ease-in-out infinite alternate}
+.agent.working:not(.walking) .armR{animation:type .35s ease-in-out infinite alternate-reverse}
+@keyframes type{from{transform:rotate(-38deg)}to{transform:rotate(-30deg)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:eyeblink 5.5s infinite}
+@keyframes eyeblink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.aura{fill:none;stroke-width:2.5;opacity:0}
+.agent.working .aura{opacity:.9;animation:aura 1.6s ease-in-out infinite}
+.agent.waiting .aura{opacity:.9;stroke:var(--warn)!important;animation:aura 1s ease-in-out infinite}
+@keyframes aura{50%{opacity:.25}}
+.nametag{font-size:15px;font-weight:650;fill:#dfe5ef;text-anchor:middle;paint-order:stroke;stroke:#0b0f17;stroke-width:4px}
+.bubble{opacity:0;transition:opacity .25s}
+.bubble.show{opacity:1}
+.bubble rect{fill:#f4f7fb}
+.bubble text{font-size:14px;fill:#111827;font-weight:550}
+.bubble.q rect{fill:#ffe4b0} .bubble.pass rect{fill:#b8f5dc} .bubble.fail rect{fill:#ffc9c9}
+.card-carry{opacity:0;transition:opacity .2s}
+.carrying .card-carry{opacity:1}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 
 @media (max-width: 920px){
   .app{grid-template-columns:1fr;height:auto;min-height:100dvh}
   .stage{padding:8px;position:sticky;top:calc(52px + env(safe-area-inset-top));z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
   .stage svg{max-height:none}
   aside{border-left:0;border-top:1px solid var(--line)}
-  select.sess{max-width:150px}
-  .card .act{max-width:52vw}
-  header.top{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  select.sess{max-width:140px}
+  .banner{top:12px;font-size:12px}
 }
 </style>
 </head>
@@ -159,106 +188,56 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
 
   <main class="stage">
     <div class="banner" id="banner">Lead is waiting for your answer</div>
-    <svg id="office" viewBox="0 0 1200 800" role="img" aria-label="Top-down view of the team office">
+    <svg id="office" viewBox="0 0 1200 800" role="img" aria-label="The team office">
       <defs>
-        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-          <path d="M40 0H0V40" fill="none" stroke="#151c28" stroke-width="1"/>
-        </pattern>
-        <pattern id="wood" width="24" height="120" patternUnits="userSpaceOnUse">
-          <rect width="24" height="120" fill="#161d29"/><path d="M0 0V120" stroke="#1b2330" stroke-width="2"/>
-        </pattern>
-        <radialGradient id="lamp" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".07"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#151c28"/></pattern>
+        <pattern id="wood" width="24" height="120" patternUnits="userSpaceOnUse"><rect width="24" height="120" fill="#161d29"/><path d="M0 0V120" stroke="#1b2330" stroke-width="2"/></pattern>
+        <radialGradient id="lamp" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
         <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".45"/></filter>
       </defs>
-
       <rect width="1200" height="800" fill="#0d121b"/>
-      <!-- corridor -->
       <rect x="20" y="350" width="1160" height="100" fill="url(#grid)"/>
       <rect x="470" y="368" width="260" height="64" rx="32" fill="#141b27" stroke="#1d2635"/>
       <text x="600" y="405" text-anchor="middle" class="roomsub">HALLWAY</text>
-
-      <!-- rooms -->
-      <rect class="room" x="20" y="20" width="570" height="330" fill="url(#wood)"/>
-      <rect class="room" x="610" y="20" width="570" height="330" fill="#141a26"/>
-      <rect class="room" x="20" y="450" width="570" height="330" fill="#121a24"/>
-      <rect class="room" x="610" y="450" width="570" height="330" fill="#111b19"/>
+      <rect x="20" y="20" width="570" height="330" fill="url(#wood)"/>
+      <rect x="610" y="20" width="570" height="330" fill="#141a26"/>
+      <rect x="20" y="450" width="570" height="330" fill="#121a24"/>
+      <rect x="610" y="450" width="570" height="330" fill="#111b19"/>
       <rect x="610" y="20" width="570" height="330" fill="url(#grid)" opacity=".6"/>
       <rect x="20" y="450" width="570" height="330" fill="url(#grid)" opacity=".6"/>
       <rect x="610" y="450" width="570" height="330" fill="url(#grid)" opacity=".6"/>
       <circle cx="300" cy="190" r="190" fill="url(#lamp)"/><circle cx="890" cy="190" r="190" fill="url(#lamp)"/>
       <circle cx="300" cy="620" r="190" fill="url(#lamp)"/><circle cx="890" cy="620" r="190" fill="url(#lamp)"/>
-
-      <!-- walls with door gaps -->
       <path class="wall" d="M20 20H1180V350M20 20V350M590 20V350M610 20V350"/>
       <path class="wall" d="M20 350H275M335 350H590M610 350H860M920 350H1180"/>
       <path class="wall" d="M20 450H275M335 450H590M610 450H860M920 450H1180"/>
       <path class="wall" d="M20 450V780H1180V450M590 450V780M610 450V780"/>
-
       <text x="44" y="50" class="roomlabel">LEAD OFFICE</text>
       <text x="634" y="50" class="roomlabel">ARCHITECTURE STUDIO</text>
       <text x="44" y="480" class="roomlabel">ENGINEERING BAY</text>
       <text x="634" y="480" class="roomlabel">QA LAB</text>
 
-      <!-- Lead office: kanban + desk + sofa -->
-      <g id="kanban" transform="translate(44,72)">
-        <rect width="150" height="232" rx="10" fill="#121823" stroke="#2c3649"/>
-        <text x="12" y="22" class="roomsub">PIPELINE</text>
-      </g>
-      <g filter="url(#soft)">
-        <rect class="desk" x="240" y="226" width="150" height="46" rx="6"/>
-        <rect class="screen" x="290" y="232" width="50" height="10" rx="2"/>
-        <rect x="350" y="246" width="26" height="18" rx="2" fill="#3a2f1d"/>
-      </g>
+      <g id="kanban" transform="translate(44,72)"><rect width="150" height="232" rx="10" fill="#121823" stroke="#2c3649"/><text x="12" y="22" class="roomsub">PIPELINE</text></g>
       <rect x="440" y="230" width="120" height="44" rx="12" fill="#2a2235" stroke="#3a2f49"/>
       <rect x="440" y="222" width="120" height="14" rx="7" fill="#33293f"/>
       <circle cx="560" cy="60" r="16" class="plant"/><circle cx="553" cy="55" r="9" fill="#2a8a5e"/>
-
-      <!-- Architect: whiteboard, desk, shelf -->
       <g transform="translate(680,62)">
         <rect width="300" height="74" rx="6" fill="#e9edf3" stroke="#c6cdd8"/>
-        <g stroke="#5b6bff" stroke-width="2" fill="none" opacity=".8">
-          <path d="M40 40L95 22L150 46L210 24L260 44M95 22L150 46M40 40L150 46"/>
-        </g>
+        <path d="M40 40L95 22L150 46L210 24L260 44M95 22L150 46M40 40L150 46" stroke="#5b6bff" stroke-width="2" fill="none" opacity=".8"/>
         <g fill="#9b7bff"><circle cx="40" cy="40" r="6"/><circle cx="95" cy="22" r="6"/><circle cx="150" cy="46" r="6"/><circle cx="210" cy="24" r="6"/><circle cx="260" cy="44" r="6"/></g>
         <text x="12" y="66" font-size="10" fill="#6b7385" font-family="ui-monospace,Menlo,monospace">O((V+E) log V)</text>
       </g>
-      <g filter="url(#soft)">
-        <rect class="desk" x="840" y="226" width="150" height="46" rx="6"/>
-        <rect class="screen" x="890" y="232" width="50" height="10" rx="2"/>
-      </g>
-      <g transform="translate(1110,80)">
-        <rect width="46" height="240" rx="4" fill="#1d2433" stroke="#2c3649"/>
-        <g fill="#7a5cd6"><rect x="6" y="10" width="8" height="40"/><rect x="16" y="14" width="8" height="36" fill="#3b9bff"/><rect x="26" y="8" width="10" height="42" fill="#f5a524"/>
-        <rect x="6" y="70" width="10" height="40" fill="#21c48a"/><rect x="18" y="74" width="8" height="36"/><rect x="6" y="130" width="30" height="8" fill="#ff5fa2"/></g>
-      </g>
-
-      <!-- Dev bay: desks with monitors -->
-      <g id="devdesk" filter="url(#soft)">
-        <rect class="desk" x="220" y="652" width="170" height="48" rx="6"/>
-        <rect class="screen" x="232" y="660" width="66" height="30" rx="3"/>
-        <rect class="screen" x="308" y="660" width="66" height="30" rx="3"/>
-        <g><rect class="codeline" x="238" y="666" width="40" height="3"/><rect class="codeline" x="238" y="673" width="52" height="3"/><rect class="codeline" x="244" y="680" width="30" height="3"/>
-        <rect class="codeline" x="314" y="666" width="48" height="3"/><rect class="codeline" x="320" y="673" width="34" height="3"/><rect class="codeline" x="314" y="680" width="44" height="3"/></g>
-      </g>
+      <g transform="translate(1110,80)"><rect width="46" height="240" rx="4" fill="#1d2433" stroke="#2c3649"/>
+        <rect x="6" y="10" width="8" height="40" fill="#7a5cd6"/><rect x="16" y="14" width="8" height="36" fill="#3b9bff"/><rect x="26" y="8" width="10" height="42" fill="#f5a524"/>
+        <rect x="6" y="70" width="10" height="40" fill="#21c48a"/><rect x="18" y="74" width="8" height="36" fill="#7a5cd6"/><rect x="6" y="130" width="30" height="8" fill="#ff5fa2"/></g>
       <g opacity=".55">
         <rect class="desk" x="60" y="652" width="120" height="48" rx="6"/><rect class="screen" x="90" y="660" width="60" height="26" rx="3"/>
         <rect class="desk" x="430" y="652" width="120" height="48" rx="6"/><rect class="screen" x="460" y="660" width="60" height="26" rx="3"/>
       </g>
       <g transform="translate(520,500)"><rect width="46" height="110" rx="4" fill="#161d29" stroke="#2c3649"/>
         <g fill="#3b9bff" opacity=".7"><rect x="8" y="12" width="30" height="4"/><rect x="8" y="30" width="30" height="4"/><rect x="8" y="48" width="30" height="4"/><rect x="8" y="66" width="30" height="4"/><rect x="8" y="84" width="30" height="4"/></g></g>
-
-      <!-- QA lab: bench with LEDs -->
-      <g id="qabench" filter="url(#soft)">
-        <rect class="desk" x="810" y="652" width="170" height="48" rx="6"/>
-        <rect class="screen" x="822" y="660" width="66" height="30" rx="3"/>
-      </g>
-      <g id="leds" transform="translate(1010,520)">
-        <rect width="140" height="200" rx="8" fill="#121a18" stroke="#24352f"/>
-        <text x="12" y="20" class="roomsub">TEST RIG</text>
-      </g>
+      <g id="leds" transform="translate(1010,520)"><rect width="140" height="200" rx="8" fill="#121a18" stroke="#24352f"/><text x="12" y="20" class="roomsub">TEST RIG</text></g>
       <circle cx="660" cy="740" r="16" class="plant"/><circle cx="667" cy="735" r="9" fill="#2a8a5e"/>
-
-      <!-- Inbox (the user) -->
       <g class="inbox" id="inbox" transform="translate(70,400)">
         <circle class="inbox-glow" r="34" fill="none" stroke="#ff5fa2" stroke-width="3"/>
         <rect x="-22" y="-18" width="44" height="36" rx="8" fill="#2a1622" stroke="#ff5fa2"/>
@@ -267,7 +246,28 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
       </g>
       <g transform="translate(1130,400)"><rect x="-18" y="-18" width="36" height="36" rx="8" fill="#2a2a2a" stroke="#3a3a3a"/><circle r="8" fill="#5a3b25"/><text y="36" class="roomsub" text-anchor="middle">COFFEE</text></g>
 
+      <!-- people stand behind their desks: desks are drawn after them -->
       <g id="agents"></g>
+      <g filter="url(#soft)">
+        <rect class="desk" x="240" y="226" width="150" height="46" rx="6"/>
+        <rect class="screen" x="290" y="232" width="50" height="10" rx="2"/>
+        <rect x="350" y="246" width="26" height="18" rx="2" fill="#3a2f1d"/>
+      </g>
+      <g filter="url(#soft)">
+        <rect class="desk" x="840" y="226" width="150" height="46" rx="6"/>
+        <rect class="screen" x="890" y="232" width="50" height="10" rx="2"/>
+      </g>
+      <g id="devdesk" filter="url(#soft)">
+        <rect class="desk" x="220" y="652" width="170" height="48" rx="6"/>
+        <rect class="screen" x="232" y="660" width="66" height="30" rx="3"/><rect class="screen" x="308" y="660" width="66" height="30" rx="3"/>
+        <rect class="codeline" x="238" y="666" width="40" height="3"/><rect class="codeline" x="238" y="673" width="52" height="3"/><rect class="codeline" x="244" y="680" width="30" height="3"/>
+        <rect class="codeline" x="314" y="666" width="48" height="3"/><rect class="codeline" x="320" y="673" width="34" height="3"/><rect class="codeline" x="314" y="680" width="44" height="3"/>
+      </g>
+      <g filter="url(#soft)">
+        <rect class="desk" x="810" y="652" width="170" height="48" rx="6"/>
+        <rect class="screen" x="822" y="660" width="66" height="30" rx="3"/>
+      </g>
+      <g id="labels"></g>
     </svg>
   </main>
 
@@ -275,8 +275,18 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
     <section class="sec">
       <h3>Current assignment</h3>
       <div class="task-title" id="taskTitle" dir="auto">—</div>
-      <div class="meta" id="taskMeta"></div>
+      <div class="eta">
+        <div><div class="big" id="etaBig">--:--</div><div class="lbl" id="etaLbl">Estimated time left</div></div>
+        <div class="pct" id="pct">0%</div>
+      </div>
+      <div class="bar"><i id="barFill" style="width:0%"></i></div>
       <div class="phases" id="phases"></div>
+      <div class="meta" id="taskMeta"></div>
+    </section>
+    <section class="sec">
+      <h3>Right now</h3>
+      <div class="board" id="board"></div>
+      <div class="tome" id="tome" dir="auto" style="display:none"></div>
     </section>
     <section class="sec">
       <h3>Team</h3>
@@ -285,7 +295,7 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
     <section class="sec" style="flex:1">
       <div class="feedhead"><h3 id="feedTitle" style="margin:0">Activity</h3>
         <label><input type="checkbox" id="showTools"> tool steps</label></div>
-      <ul class="feed" id="feed" style="margin-top:10px"></ul>
+      <ul class="feed" id="feed"></ul>
     </section>
   </aside>
 </div>
@@ -302,8 +312,8 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
     </label>
     <div id="sbFields">
       <label>Supabase project URL <input name="url" placeholder="https://xxxx.supabase.co" autocomplete="off"></label>
-      <label style="margin-top:10px">Publishable (anon) key <input name="key" placeholder="sb_publishable_… or eyJ…" autocomplete="off"></label>
-      <p class="hint" style="margin-top:8px">Saved only in this browser. Never put it in a public repository.</p>
+      <label style="margin-top:10px">Publishable (anon) key <input name="key" placeholder="sb_publishable_…" autocomplete="off"></label>
+      <p class="hint" style="margin-top:8px">Saved only in this browser.</p>
     </div>
     <div id="lfFields"><label>Events file path <input name="localPath" placeholder="../.team-events.jsonl"></label></div>
     <div id="phoneBox" style="display:none;text-align:center">
@@ -317,80 +327,147 @@ dialog .ghost{background:transparent;border:1px solid var(--line);border-radius:
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script>
 "use strict";
-// ------------------------------------------------------------------ team & map
+{
+// ------------------------------------------------------------------ team, looks, map
 const AGENTS = {
-  lead:      {name:"Lead",      role:"Team Lead",            color:"var(--lead)",      hex:"#f5a524", init:"L", home:[315,200], visit:[440,185], door:[305,350], hall:[305,400], model:"sonnet"},
-  architect: {name:"Architect", role:"Algorithms & OOP",     color:"var(--architect)", hex:"#9b7bff", init:"A", home:[915,200], visit:[860,300], door:[890,350], hall:[890,400], model:"sonnet"},
-  developer: {name:"Developer", role:"Senior Python Eng.",   color:"var(--developer)", hex:"#3b9bff", init:"D", home:[305,610], visit:[250,520], door:[305,450], hall:[305,400], model:"sonnet"},
-  qa:        {name:"QA",        role:"QA & Code Review",     color:"var(--qa)",        hex:"#21c48a", init:"Q", home:[895,610], visit:[840,520], door:[890,450], hall:[890,400], model:"haiku"},
+  lead:      {name:"Lead", role:"Team Lead", hex:"#f5a524", model:"sonnet", skin:"#e6b994", hair:"#3a2a1e", outfit:"#26324a", sleeve:"#26324a", style:"lead",
+              home:[315,224], visit:[450,218], door:[305,350], hall:[305,400]},
+  architect: {name:"Architect", role:"Algorithms & OOP", hex:"#9b7bff", model:"sonnet", skin:"#c18c69", hair:"#a3a7ad", outfit:"#3a344d", sleeve:"#3a344d", style:"architect",
+              home:[915,224], visit:[790,300], door:[890,350], hall:[890,400]},
+  developer: {name:"Developer", role:"Senior Python Eng.", hex:"#3b9bff", model:"sonnet", skin:"#8a5a3c", hair:"#1b1816", outfit:"#1f3f60", sleeve:"#1f3f60", style:"developer",
+              home:[305,650], visit:[210,560], door:[305,450], hall:[305,400]},
+  qa:        {name:"QA", role:"QA & Code Review", hex:"#21c48a", model:"haiku", skin:"#f0cdb0", hair:"#7a3b22", outfit:"#dfe5ec", sleeve:"#dfe5ec", style:"qa",
+              home:[895,650], visit:[790,560], door:[890,450], hall:[890,400]},
 };
-const INBOX = [118,400];
+const INBOX = [120,400];
 const PHASES = ["Intake","Design","Build","Verify","Close"];
 const PHASE_OF = {architect:1, developer:2, qa:3};
-const SPEED = 300; // px per second
+const PHASE_START = [0, .1, .3, .7, .9, 1];
+const CONTEXT_LIMIT = 400000; // tokens; the point where Claude starts compacting
+const SPEED = 280;
 
-// ------------------------------------------------------------------ state
-const S = {
-  events: [], sessions: new Map(), current: null, follow: true, filter: null, showTools: false,
-  agents: {}, phase: 0, waiting: false, queue: [], busy: false, lastId: 0,
+const HAIR = {
+  lead: "M-10.8 -62 Q-11.5 -75.5 0 -75.5 Q11.5 -75.5 10.8 -62 Q9.5 -69 3 -70 Q-6 -70.5 -10.8 -62Z",
+  architect: "M-10.6 -63 Q-10 -73.8 0 -74 Q10 -73.8 10.6 -63 Q8.6 -68 4 -69 L-4 -69 Q-8.6 -68 -10.6 -63Z",
+  developer: "M-11.2 -61.5 Q-13.5 -79 0 -79 Q13.5 -79 11.2 -61.5 Q9.5 -70.5 0 -71 Q-9.5 -70.5 -11.2 -61.5Z",
+  qa: "M-11.6 -60 Q-13.2 -76.5 0 -76.5 Q13.2 -76.5 11.6 -60 L12.2 -50.5 Q9 -49.5 8.6 -55 Q9.4 -68 0 -69.8 Q-9.4 -68 -8.6 -55 Q-9 -49.5 -12.2 -50.5Z",
 };
-function resetAgents(){
-  for (const id in AGENTS) S.agents[id] = {status:"idle", activity: id==="lead" ? "Ready" : "At desk", model:AGENTS[id].model, tokens:0, pos:[...AGENTS[id].home], opus:false};
-  S.phase = 0; S.waiting = false; S.hadDelegate = false;
+const MOODS = {
+  neutral:   {bl:"M-6.2 -67 L-2.4 -67", br:"M2.4 -67 L6.2 -67", m:"M-2.8 -56.4 L2.8 -56.4", lids:0},
+  focused:   {bl:"M-6.2 -67.4 L-2.4 -66.2", br:"M2.4 -66.2 L6.2 -67.4", m:"M-2.6 -56.4 L2.6 -56.4", lids:.0},
+  pleased:   {bl:"M-6.2 -67.6 Q-4.3 -68.4 -2.4 -67.6", br:"M2.4 -67.6 Q4.3 -68.4 6.2 -67.6", m:"M-3.4 -57 Q0 -54.4 3.4 -57", lids:0},
+  concerned: {bl:"M-6.2 -66.4 L-2.4 -67.8", br:"M2.4 -67.8 L6.2 -66.4", m:"M-3 -55.4 Q0 -57.4 3 -55.4", lids:0},
+  puzzled:   {bl:"M-6.2 -67 L-2.4 -67", br:"M2.4 -68.6 Q4.3 -69.4 6.2 -68.4", m:"M-2.6 -56 Q0 -55.6 2.6 -57", lids:0},
+  attentive: {bl:"M-6.2 -68 Q-4.3 -68.8 -2.4 -68", br:"M2.4 -68 Q4.3 -68.8 6.2 -68", m:"M-2.2 -56.4 L2.2 -56.4", lids:0},
+  tired:     {bl:"M-6.2 -66.6 L-2.4 -66.6", br:"M2.4 -66.6 L6.2 -66.6", m:"M-2.6 -56 L2.6 -56.4", lids:1},
+};
+
+function figureSVG(a){
+  const s = a.style, skin = a.skin, dark = "#1a1e27";
+  const leg = `<rect x="-3.6" y="0" width="7.2" height="23" rx="3" fill="#2a2f3b"/><rect x="-4.4" y="20.5" width="9.4" height="4.6" rx="2.3" fill="#12151c"/>`;
+  const arm = (side) => `<rect x="-3.2" y="0" width="6.4" height="19" rx="3.2" fill="${a.sleeve}"/><circle cx="0" cy="20" r="3.2" fill="${skin}"/>`
+    + (s === "qa" && side === "R" ? `<g transform="translate(-1,14) rotate(-8)"><rect x="-5" y="0" width="10" height="12.5" rx="1.5" fill="#a77b4f"/><rect x="-3.8" y="2" width="7.6" height="9.5" fill="#f5f7fa"/><rect x="-1.6" y="-1" width="3.2" height="2.4" fill="#5e6673"/></g>` : "");
+  let chest = "";
+  if (s === "lead") chest = `<path d="M-6 -51 L0 -42 L6 -51Z" fill="#e9edf3"/><path d="M0 -49 L-1.8 -44 L0 -33 L1.8 -44Z" fill="${a.hex}"/><path d="M-7 -51 L-1 -38 M7 -51 L1 -38" stroke="#1b2436" stroke-width="1.4"/>`;
+  if (s === "architect") chest = `<rect x="-6.5" y="-52.5" width="13" height="5" rx="2.5" fill="#2e2940"/><path d="M-5 -48 L0 -36 L5 -48" stroke="${a.hex}" stroke-width="1.2" fill="none"/><rect x="-2.2" y="-37" width="4.4" height="5.5" rx="1" fill="${a.hex}"/>`;
+  if (s === "developer") chest = `<path d="M-9.5 -51.5 Q0 -45 9.5 -51.5" stroke="#173149" stroke-width="2.6" fill="none"/><path d="M-2.6 -47 V-40 M2.6 -47 V-40" stroke="#c9d3df" stroke-width="1"/><rect x="-7" y="-33" width="14" height="7" rx="2" fill="#1a3753"/><rect x="5.5" y="-46" width="3.4" height="4.2" rx=".8" fill="${a.hex}"/>`;
+  if (s === "qa") chest = `<path d="M-5.5 -51 L0 -41 L5.5 -51Z" fill="#2f5a4a"/><path d="M-6.5 -51 L-1 -36 M6.5 -51 L1 -36" stroke="#b9c3cf" stroke-width="1.2"/><rect x="5" y="-46" width="4.6" height="5.6" rx="1" fill="${a.hex}"/>`;
+  let headAcc = "";
+  if (s === "architect") headAcc = `<g fill="none" stroke="#e7e9ee" stroke-width="1"><rect x="-7.4" y="-65" width="5.6" height="4.6" rx="1.6"/><rect x="1.8" y="-65" width="5.6" height="4.6" rx="1.6"/><path d="M-1.8 -63.2 H1.8"/></g>`;
+  if (s === "developer") headAcc = `<path d="M-11.6 -61 A11.8 11.8 0 0 1 11.6 -61" fill="none" stroke="#20242c" stroke-width="2.4"/><rect x="-13.6" y="-64.5" width="4.4" height="8" rx="2" fill="#20242c"/><rect x="9.2" y="-64.5" width="4.4" height="8" rx="2" fill="#20242c"/>`;
+  const beard = s === "architect" ? `<path d="M-8.2 -59.5 Q0 -49.5 8.2 -59.5 Q5.4 -54 0 -54 Q-5.4 -54 -8.2 -59.5Z" fill="#8b8f96"/>` : "";
+  return `
+  <ellipse cx="0" cy="0" rx="17" ry="4.5" fill="#000" opacity=".35"/>
+  <ellipse class="aura" cx="0" cy="0" rx="24" ry="7" stroke="${a.hex}"/>
+  <g class="body">
+    <g transform="translate(-5,-25)"><g class="leg legL">${leg}</g></g>
+    <g transform="translate(5,-25)"><g class="leg legR">${leg}</g></g>
+    <path d="M-13 -23 L-14 -44 Q-14 -52 -6.5 -52 L6.5 -52 Q14 -52 14 -44 L13 -23 Q0 -21 -13 -23Z" fill="${a.outfit}"/>
+    ${chest}
+    <g transform="translate(-14,-48)"><g class="arm armL">${arm("L")}</g></g>
+    <g transform="translate(14,-48)"><g class="arm armR">${arm("R")}</g></g>
+    <rect x="-3.2" y="-55" width="6.4" height="5" fill="${skin}"/>
+    <circle cx="-10.4" cy="-62" r="2.2" fill="${skin}"/><circle cx="10.4" cy="-62" r="2.2" fill="${skin}"/>
+    <circle cx="0" cy="-63" r="10.6" fill="${skin}"/>
+    ${beard}
+    <path d="${HAIR[s]}" fill="${a.hair}"/>
+    <g class="eyes"><ellipse cx="-4.2" cy="-62.4" rx="1.35" ry="1.65" fill="${dark}"/><ellipse cx="4.2" cy="-62.4" rx="1.35" ry="1.65" fill="${dark}"/></g>
+    <g class="lids" opacity="0"><rect x="-6.4" y="-65" width="4.6" height="2.7" fill="${skin}"/><rect x="1.8" y="-65" width="4.6" height="2.7" fill="${skin}"/>
+      <path d="M-6.4 -62.3 H-1.8 M1.8 -62.3 H6.4" stroke="${dark}" stroke-width=".8"/></g>
+    <path class="browL" stroke="${a.hair === "#a3a7ad" ? "#6d7178" : a.hair}" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    <path class="browR" stroke="${a.hair === "#a3a7ad" ? "#6d7178" : a.hair}" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    <path class="mouth" stroke="#5a2f25" stroke-width="1.25" stroke-linecap="round" fill="none"/>
+    ${headAcc}
+    <g class="card-carry" transform="translate(16,-34) rotate(-8)"><rect width="13" height="16" rx="1.6" fill="#fff"/><path d="M2.5 5h8M2.5 8.5h8M2.5 12h5" stroke="#8a93a3" stroke-width="1.2"/></g>
+  </g>`;
 }
 
-// ------------------------------------------------------------------ svg helpers
+// ------------------------------------------------------------------ state
+const S = {events:[], sessions:new Map(), current:null, follow:true, filter:null, showTools:false,
+  agents:{}, phase:0, waiting:false, queue:[], busy:false, lastId:0, lastEventAt:0};
+function resetAgents(){
+  for (const id in AGENTS) S.agents[id] = {status:"idle", activity: id === "lead" ? "Ready" : "At desk", since:0, model:AGENTS[id].model,
+    tokens:0, context:0, opus:false, mood:"neutral", pos:[...AGENTS[id].home]};
+  Object.assign(S, {phase:0, waiting:false, hadDelegate:false, done:false, toolsInPhase:0, verdict:null,
+    t0:0, tLast:0, waitMs:0, waitFrom:0, finishAt:0, lastToBoss:"", doneDur:0});
+}
+
+// ------------------------------------------------------------------ helpers
 const NS = "http://www.w3.org/2000/svg";
 const el = (tag, attrs = {}, parent) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
 const $ = (s) => document.querySelector(s);
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const clip = (s, n) => { s = String(s ?? ""); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const fmtTok = (n) => n >= 1e6 ? (n/1e6).toFixed(1)+"M" : n >= 1e3 ? (n/1e3).toFixed(1)+"k" : String(n||0);
 const hhmm = (ts) => { const d = new Date(ts); return isNaN(d) ? "" : d.toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}); };
+const mmss = (ms) => { const s = Math.max(0, Math.round(ms/1000)); const m = Math.floor(s/60); return m >= 60 ? `${Math.floor(m/60)}h ${String(m%60).padStart(2,"0")}m` : `${String(m).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`; };
+const dur = (ms) => { const s = Math.round(ms/1000); return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s/60)}m ${s%60}s` : `${Math.floor(s/3600)}h ${Math.floor(s%3600/60)}m`; };
+const tsOf = (ev) => new Date(ev.ts).getTime() || Date.now();
+const fatigueOf = (a) => Math.min(100, Math.round(a.context / CONTEXT_LIMIT * 100));
+const fatColor = (p) => p < 50 ? "#21c48a" : p < 80 ? "#f5a524" : "#ff5d5d";
+const isRTL = (s) => /[֐-׿؀-ۿ]/.test(s || "");
 
+// ------------------------------------------------------------------ build the office
 function buildStatic(){
   const kb = $("#kanban");
-  PHASES.forEach((p, i) => {
-    const g = el("g", {class:"kb-row", transform:`translate(12,${36 + i*38})`, id:"kb"+i}, kb);
-    el("rect", {width:126, height:30, rx:7}, g);
-    el("text", {x:12, y:19}, g).textContent = `${i+1}. ${p}`;
-  });
+  PHASES.forEach((p, i) => { const g = el("g", {class:"kb-row", transform:`translate(12,${36 + i*38})`, id:"kb"+i}, kb);
+    el("rect", {width:126, height:30, rx:7}, g); el("text", {x:12, y:19}, g).textContent = `${i+1}. ${p}`; });
   const leds = $("#leds");
   for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) el("circle", {class:"led", cx:24 + c*23, cy:46 + r*26, r:6}, leds);
-
-  const layer = $("#agents");
   for (const id in AGENTS){
     const a = AGENTS[id];
-    const g = el("g", {class:"agent", id:"ag-"+id}, layer);
-    g.style.transition = "transform 0s linear";
-    const bob = el("g", {class:"bob"}, el("g", {transform:"scale(1.4)"}, g));
-    el("ellipse", {cx:0, cy:16, rx:22, ry:8, fill:"#000", opacity:.35}, bob);
-    el("circle", {class:"ring", r:30, stroke:a.hex}, bob);
-    el("ellipse", {cx:0, cy:4, rx:20, ry:13, fill:a.hex}, bob);
-    el("ellipse", {cx:0, cy:0, rx:20, ry:10, fill:"#ffffff", opacity:.12}, bob);
-    el("circle", {cx:0, cy:-2, r:10.5, fill:"#f0c59a"}, bob);
-    el("path", {d:"M-10.5 -3 A10.5 10.5 0 0 1 10.5 -3 Q0 -8 -10.5 -3Z", fill: id==="qa" ? "#3a2416" : id==="architect" ? "#1f1f2a" : id==="developer" ? "#2b1c12" : "#4a3420"}, bob);
-    const card = el("g", {class:"card-carry", transform:"translate(14,-4) rotate(-8)"}, bob);
-    el("rect", {width:16, height:20, rx:2, fill:"#fff"}, card);
-    el("path", {d:"M3 6h10M3 10h10M3 14h6", stroke:"#888", "stroke-width":1.5}, card);
-    el("text", {class:"nametag", y:62}, g).textContent = a.name;
-    const opus = el("g", {id:"opus-"+id, opacity:0}, g);
-    el("rect", {x:-24, y:70, width:48, height:17, rx:8.5, fill:"#2a1838", stroke:"#d08bff"}, opus);
-    el("text", {x:0, y:82.5, "text-anchor":"middle", "font-size":11, "font-weight":700, fill:"#d08bff"}, opus).textContent = "OPUS";
-    const b = el("g", {class:"bubble", id:"bub-"+id}, g);
-    el("rect", {rx:11, height:30}, b);
-    el("path", {d:"M-6 0L0 9L6 0Z", fill:"#f4f7fb"}, b);
-    el("text", {y:0}, b);
+    const g = el("g", {class:"agent", id:"ag-"+id}, $("#agents"));
+    const fig = el("g", {transform:"scale(1.3)"}, g);
+    const inner = el("g", {class:"fig"}, fig);
+    inner.innerHTML = figureSVG(a);
     g.addEventListener("click", () => setFilter(id));
+    // labels live in a top layer so desks never hide them
+    const L = el("g", {class:"agent-label", id:"lb-"+id}, $("#labels"));
+    el("text", {class:"nametag", y:22}, L).textContent = a.name;
+    const fat = el("g", {transform:"translate(-20,30)"}, L);
+    el("rect", {width:40, height:4.5, rx:2.25, fill:"#1c2433"}, fat);
+    el("rect", {id:"fb-"+id, width:0, height:4.5, rx:2.25, fill:"#21c48a"}, fat);
+    const opus = el("g", {id:"opus-"+id, opacity:0}, L);
+    el("rect", {x:-24, y:40, width:48, height:17, rx:8.5, fill:"#2a1838", stroke:"#d08bff"}, opus);
+    el("text", {x:0, y:52.5, "text-anchor":"middle", "font-size":11, "font-weight":700, fill:"#d08bff"}, opus).textContent = "OPUS";
+    const b = el("g", {class:"bubble", id:"bub-"+id}, L);
+    el("rect", {rx:11, height:30}, b); el("path", {d:"M-6 0L0 9L6 0Z", fill:"#f4f7fb"}, b); el("text", {}, b);
+    setMood(id, "neutral");
     place(id, a.home, 0);
   }
 }
-
+function setMood(id, mood){
+  const m = MOODS[mood] || MOODS.neutral, g = $("#ag-"+id);
+  g.querySelector(".browL").setAttribute("d", m.bl); g.querySelector(".browR").setAttribute("d", m.br);
+  g.querySelector(".mouth").setAttribute("d", m.m); g.querySelector(".lids").setAttribute("opacity", m.lids);
+}
 function place(id, [x, y], ms){
-  const g = $("#ag-"+id);
-  g.style.transition = `transform ${ms}ms ${ms ? "cubic-bezier(.45,.05,.55,.95)" : "linear"}`;
-  g.style.transform = `translate(${x}px, ${y}px)`;
+  for (const sel of ["#ag-"+id, "#lb-"+id]){
+    const g = $(sel);
+    g.style.transition = `transform ${ms}ms ${ms ? "cubic-bezier(.45,.05,.55,.95)" : "linear"}`;
+    g.style.transform = `translate(${x}px, ${y}px)`;
+  }
   S.agents[id].pos = [x, y];
 }
 async function walk(id, path){
@@ -398,112 +475,138 @@ async function walk(id, path){
   for (const p of path){
     const [x0, y0] = S.agents[id].pos, d = Math.hypot(p[0]-x0, p[1]-y0);
     if (d < 2) continue;
+    if (Math.abs(p[0]-x0) > 4) g.classList.toggle("left", p[0] < x0);
     const ms = Math.max(160, d / SPEED * 1000);
     place(id, p, ms); await sleep(ms);
   }
-  g.classList.remove("walking");
+  g.classList.remove("walking", "left");
 }
-function routeTo(from, toPoint, toId){
-  // From the room of `from` to a point in the room of `toId` (or the hallway).
-  const A = AGENTS[from], B = toId ? AGENTS[toId] : null;
-  const path = [A.door, A.hall];
-  if (B){ path.push(B.hall, B.door); }
-  path.push(toPoint);
-  return path;
-}
-function routeHome(id, fromId){
-  const A = AGENTS[id], B = fromId ? AGENTS[fromId] : null;
-  const path = [];
-  if (B){ path.push(B.door, B.hall); }
-  path.push(A.hall, A.door, A.home);
-  return path;
-}
+const routeTo = (from, point, toId) => [AGENTS[from].door, AGENTS[from].hall, ...(toId ? [AGENTS[toId].hall, AGENTS[toId].door] : []), point];
+const routeHome = (id, fromId) => [...(fromId ? [AGENTS[fromId].door, AGENTS[fromId].hall] : []), AGENTS[id].hall, AGENTS[id].door, AGENTS[id].home];
 function bubble(id, text, cls = "", hold = 2600){
   const b = $("#bub-"+id), t = b.querySelector("text"), r = b.querySelector("rect");
-  const s = clip(text, 40);
+  const s = clip(text, 40), w = Math.max(70, s.length * 7.9 + 26);
   t.textContent = s;
-  const w = Math.max(70, s.length * 7.9 + 26);
-  r.setAttribute("x", -w/2); r.setAttribute("y", -98); r.setAttribute("width", w);
-  t.setAttribute("x", -w/2 + 13); t.setAttribute("y", -78);
-  b.querySelector("path").setAttribute("transform", "translate(0,-64)");
+  r.setAttribute("x", -w/2); r.setAttribute("y", -150); r.setAttribute("width", w);
+  t.setAttribute("x", -w/2 + 13); t.setAttribute("y", -130);
+  b.querySelector("path").setAttribute("transform", "translate(0,-120)");
   b.setAttribute("class", "bubble show " + cls);
   clearTimeout(b._t);
   if (hold) b._t = setTimeout(() => b.setAttribute("class", "bubble " + cls), hold);
 }
 
 // ------------------------------------------------------------------ event model
+function moodFor(id){
+  const a = S.agents[id];
+  if (fatigueOf(a) >= 75) return "tired";
+  if (a.status === "waiting") return "attentive";
+  if (a.mood && a.moodUntil > Date.now()) return a.mood;
+  if (a.status === "working") return "focused";
+  if (S.done) return "pleased";
+  return "neutral";
+}
+function flashMood(id, mood, ms = 5000){ const a = S.agents[id]; if (a){ a.mood = mood; a.moodUntil = Date.now() + ms; } }
+
 function applyEvent(ev, animate){
-  const A = S.agents, who = ev.agent in A ? ev.agent : null, tgt = ev.target in A ? ev.target : null;
+  const A = S.agents, who = ev.agent in A ? ev.agent : null, tgt = ev.target in A ? ev.target : null, t = tsOf(ev);
+  if (!S.t0) S.t0 = t;
+  S.tLast = t;
+  const setAct = (id, status, act) => { if (A[id].activity !== act || A[id].status !== status) A[id].since = t; A[id].status = status; A[id].activity = act; };
+  if (S.waitFrom && ev.kind === "prompt"){ S.waitMs += t - S.waitFrom; S.waitFrom = 0; }
   switch (ev.kind){
-    case "session": resetAgents(); break;
-    case "prompt": S.waiting = false; A.lead.status = "working"; A.lead.activity = "Reading your request"; break;
+    case "session": break;
+    case "prompt": S.waiting = false; S.done = false; setAct("lead", "working", "Reading your request"); break;
     case "delegate":
-      S.hadDelegate = true;
-      if (tgt){ A[tgt].status = "working"; A[tgt].activity = ev.detail || "New task"; A[tgt].model = ev.model || AGENTS[tgt].model; A[tgt].opus = /opus/i.test(ev.model||""); S.phase = Math.max(S.phase, PHASE_OF[tgt] ?? S.phase); if (PHASE_OF[tgt] !== undefined) S.phase = PHASE_OF[tgt]; }
-      A.lead.status = "working"; A.lead.activity = `Briefing ${AGENTS[tgt]?.name || ev.target}`;
+      S.hadDelegate = true; S.done = false;
+      if (tgt){ setAct(tgt, "working", ev.detail || "New task"); A[tgt].model = ev.model || AGENTS[tgt].model; A[tgt].opus = /opus/i.test(ev.model||"");
+        if (PHASE_OF[tgt] !== undefined && PHASE_OF[tgt] !== S.phase){ S.phase = PHASE_OF[tgt]; S.toolsInPhase = 0; } }
+      setAct("lead", "working", `Briefed ${AGENTS[tgt]?.name || ev.target}, waiting for report`);
       break;
-    case "tool": if (who){ A[who].status = "working"; A[who].activity = ev.detail; } break;
-    case "question": if (who){ A[who].status = "idle"; A[who].activity = "Asked: " + ev.detail; } A.lead.activity = "Routing a question"; break;
-    case "verdict": if (who){ A[who].status = "idle"; A[who].activity = "Verdict: " + ev.detail; } A.lead.activity = "Reviewing QA verdict"; break;
-    case "report": if (who){ A[who].status = "idle"; A[who].activity = "Reported: " + ev.detail; A[who].opus = false; } A.lead.activity = "Reviewing report"; break;
-    case "waiting": S.waiting = true; A.lead.status = "waiting"; A.lead.activity = ev.detail || "Waiting for you"; break;
+    case "tool": if (who){ setAct(who, "working", ev.detail); if (who !== "lead") S.toolsInPhase++; } break;
+    case "question": if (who){ setAct(who, "idle", "Asked: " + ev.detail); flashMood(who, "puzzled"); } setAct("lead", "working", "Routing a question"); break;
+    case "verdict":
+      S.verdict = /PASS/.test(ev.detail) ? "PASS" : "FAIL";
+      if (who){ setAct(who, "idle", "Verdict: " + ev.detail); flashMood(who, S.verdict === "PASS" ? "pleased" : "concerned"); }
+      if (S.verdict === "FAIL"){ flashMood("developer", "concerned"); flashMood("lead", "concerned"); }
+      setAct("lead", "working", "Reviewing QA verdict"); break;
+    case "report": if (who){ setAct(who, "idle", "Reported: " + ev.detail); A[who].opus = false; } setAct("lead", "working", "Reviewing report"); break;
+    case "waiting": S.waiting = true; S.waitFrom = S.waitFrom || t; setAct("lead", "waiting", ev.detail || "Waiting for you"); break;
     case "idle":
-      S.waiting = false; for (const k in A){ A[k].status = "idle"; A[k].opus = false; }
-      A.lead.activity = "Done — " + (ev.detail || "idle"); if (S.hadDelegate) S.phase = 4; break;
-    case "tokens":
-      if (who){ const n = parseInt(ev.detail, 10) || 0; if (who === "lead") A.lead.tokens = n; else A[who].tokens += n; }
+      for (const k in A){ if (k !== "lead") setAct(k, "idle", "At desk"); A[k].opus = false; }
+      if (ev.target === "user") S.lastToBoss = ev.detail;
+      if (S.verdict === "PASS" || (S.hadDelegate && S.phase >= 3 && S.verdict !== "FAIL")){
+        S.done = true; S.phase = 4; S.doneDur = t - S.t0 - S.waitMs; setAct("lead", "idle", "Assignment delivered");
+        for (const k in A) flashMood(k, "pleased", 8000);
+      } else { S.waiting = true; S.waitFrom = S.waitFrom || t; setAct("lead", "waiting", S.hadDelegate ? "Paused, waiting for you" : "Waiting for your answers"); }
       break;
+    case "tokens": if (who){ const [b, c] = String(ev.detail).split("|").map(n => parseInt(n, 10) || 0);
+      if (who === "lead") A.lead.tokens = b; else A[who].tokens += b; if (c) A[who].context = c; } break;
   }
+  updateEta(t);
   if (animate) S.queue.push(ev);
 }
 
+// time left: blend of (a) progress through the pipeline and (b) how long past assignments took
+function progress(){
+  if (S.done) return 1;
+  const p0 = PHASE_START[S.phase], p1 = PHASE_START[S.phase + 1];
+  return Math.min(.97, p0 + (p1 - p0) * Math.min(.85, S.toolsInPhase * .09));
+}
+function pastDurations(){
+  const out = [];
+  for (const s of S.sessions.values()){
+    if (s.id === S.current) continue;
+    const evs = S.events.filter(e => e.session === s.id);
+    if (!evs.some(e => e.kind === "delegate") || !evs.some(e => e.kind === "verdict" && /PASS/.test(e.detail))) continue;
+    const d = tsOf(evs[evs.length-1]) - tsOf(evs[0]);
+    if (d > 60000 && d < 6*3600000) out.push(d);
+  }
+  return out.sort((a, b) => a - b);
+}
+function updateEta(t){
+  if (S.done || !S.t0) return;
+  const p = progress(), worked = Math.max(1, t - S.t0 - S.waitMs);
+  if (p < .08 && !S.hadDelegate){ S.finishAt = 0; return; }
+  let remaining = worked * (1 - p) / Math.max(p, .1);
+  const past = pastDurations();
+  if (past.length){ const med = past[Math.floor(past.length/2)]; remaining = .5 * remaining + .5 * Math.max(med * (1 - p), 30000); }
+  S.finishAt = t + Math.max(20000, remaining);
+}
+
 async function animate(ev){
-  const who = ev.agent in AGENTS ? ev.agent : null, tgt = ev.target in AGENTS ? ev.target : null;
-  const g = (id) => $("#ag-"+id);
+  const who = ev.agent in AGENTS ? ev.agent : null, tgt = ev.target in AGENTS ? ev.target : null, g = (id) => $("#ag-"+id);
   switch (ev.kind){
-    case "prompt":
-      $("#inbox").classList.remove("waiting");
-      bubble("lead", "Got it: " + ev.detail, "", 3000); await sleep(700); break;
+    case "prompt": bubble("lead", "Got it: " + ev.detail, "", 3000); await sleep(700); break;
     case "delegate":
       if (!tgt) break;
       g("lead").classList.add("carrying");
       bubble("lead", `${AGENTS[tgt].name}: ${ev.detail}`, "", 0);
       await walk("lead", routeTo("lead", AGENTS[tgt].visit, tgt));
       g("lead").classList.remove("carrying");
-      bubble(tgt, ev.model && /opus/i.test(ev.model) ? "On it (Opus)" : "On it", "", 1800);
-      await sleep(700);
-      $("#bub-lead").setAttribute("class", "bubble");
-      await walk("lead", routeHome("lead", tgt));
-      break;
+      bubble(tgt, /opus/i.test(ev.model || "") ? "On it (Opus)" : "On it", "", 1800);
+      await sleep(700); $("#bub-lead").setAttribute("class", "bubble");
+      await walk("lead", routeHome("lead", tgt)); break;
     case "question": case "report": case "verdict": {
       if (!who) break;
       const cls = ev.kind === "question" ? "q" : ev.kind === "verdict" ? (/PASS/.test(ev.detail) ? "pass" : "fail") : "";
       g(who).classList.add("carrying");
       await walk(who, routeTo(who, AGENTS.lead.visit, "lead"));
       g(who).classList.remove("carrying");
-      bubble(who, (ev.kind === "question" ? "? " : ev.kind === "verdict" ? "VERDICT " : "") + ev.detail, cls, 2600);
-      await sleep(1500);
-      bubble("lead", ev.kind === "question" ? "Let me route that" : "Thanks", "", 1500);
-      await sleep(500);
-      await walk(who, routeHome(who, "lead"));
-      break; }
+      bubble(who, (ev.kind === "question" ? "Question: " : ev.kind === "verdict" ? "Verdict: " : "") + ev.detail, cls, 2600);
+      await sleep(1500); bubble("lead", ev.kind === "question" ? "I'll route that" : "Thanks", "", 1500);
+      await sleep(500); await walk(who, routeHome(who, "lead")); break; }
     case "waiting":
-      $("#inbox").classList.add("waiting");
       await walk("lead", [AGENTS.lead.door, AGENTS.lead.hall, INBOX]);
       bubble("lead", "Need your input", "q", 2200); await sleep(1600);
-      await walk("lead", [AGENTS.lead.hall, AGENTS.lead.door, AGENTS.lead.home]);
-      break;
-    case "tool":
-      if (who) bubble(who, ev.detail, "", 2200);
-      await sleep(250); break;
-    case "idle":
-      bubble("lead", "All done ✓", "pass", 3000); $("#inbox").classList.remove("waiting"); await sleep(400); break;
+      await walk("lead", [AGENTS.lead.hall, AGENTS.lead.door, AGENTS.lead.home]); break;
+    case "tool": if (who) bubble(who, ev.detail, "", 2200); await sleep(250); break;
+    case "idle": if (S.done) bubble("lead", "Delivered ✓", "pass", 3000); await sleep(400); break;
   }
 }
 async function pump(){
   if (S.busy) return; S.busy = true;
   while (S.queue.length){
-    if (S.queue.length > 8) S.queue.splice(0, S.queue.length - 3); // catch up
+    if (S.queue.length > 8) S.queue.splice(0, S.queue.length - 3);
     const ev = S.queue.shift();
     try { await animate(ev); } catch {}
     render();
@@ -512,50 +615,62 @@ async function pump(){
 }
 
 // ------------------------------------------------------------------ rendering
+const label = (id) => AGENTS[id]?.name || (id === "user" ? "You" : id || "?");
+const color = (id) => AGENTS[id]?.hex || (id === "user" ? "#ff5fa2" : "#8b96a8");
+function avatarSVG(id){
+  return `<svg viewBox="-19 -82 38 38"><g>${figureSVG(AGENTS[id]).replace('class="body"', 'class="body"')}</g></svg>`;
+}
 function render(){
-  const A = S.agents;
+  const A = S.agents, now = Date.now();
   for (const id in AGENTS){
     const g = $("#ag-"+id);
     g.classList.toggle("working", A[id].status === "working");
     g.classList.toggle("waiting", A[id].status === "waiting");
+    setMood(id, moodFor(id));
     $("#opus-"+id).setAttribute("opacity", A[id].opus ? 1 : 0);
+    const f = fatigueOf(A[id]); const fb = $("#fb-"+id); fb.setAttribute("width", 40 * f / 100); fb.setAttribute("fill", fatColor(f));
   }
   $("#leds").classList.toggle("qa-testing", A.qa.status === "working" && /test|lint/i.test(A.qa.activity));
   $("#devdesk").classList.toggle("dev-coding", A.developer.status === "working");
   $("#inbox").classList.toggle("waiting", S.waiting);
   $("#banner").classList.toggle("show", S.waiting);
-  PHASES.forEach((_, i) => { const r = $("#kb"+i); r.classList.toggle("now", i === S.phase); r.classList.toggle("done", i < S.phase); });
+  PHASES.forEach((_, i) => { const r = $("#kb"+i); r.classList.toggle("now", i === S.phase && !S.done); r.classList.toggle("done", i < S.phase || S.done); });
+  $("#phases").innerHTML = PHASES.map((p, i) => `<div class="phase ${i === S.phase && !S.done ? "now" : (i < S.phase || S.done) ? "done" : ""}">${p}</div>`).join("");
+
+  // mission
+  const evs = S.events.filter(e => e.session === S.current), sess = S.sessions.get(S.current);
+  $("#taskTitle").textContent = sess?.task || (evs.length ? "Untitled session" : "No activity yet");
+  const total = Object.values(A).reduce((n, a) => n + (a.tokens||0), 0);
+  $("#taskMeta").innerHTML = evs.length ? `<span class="chip">${evs.some(e => e.remote) ? "☁ Cloud" : "Mac"}</span>
+    <span class="chip">Started ${hhmm(evs[0].ts)}</span>${total ? `<span class="chip">~${fmtTok(total)} tokens</span>` : ""}
+    ${S.verdict ? `<span class="chip" style="color:${S.verdict === "PASS" ? "var(--ok)" : "var(--bad)"}">QA ${S.verdict}</span>` : ""}` : "";
+  tick();
+
+  // right now
+  const rows = Object.keys(AGENTS).map(id => {
+    const a = A[id], on = a.status === "working", wait = a.status === "waiting";
+    return `<div class="row"><span class="dot ${on ? "on" : wait ? "wait" : ""}"></span><span class="who" style="color:${AGENTS[id].hex}">${AGENTS[id].name}</span>
+      <span class="what" dir="auto" title="${esc(a.activity)}">${esc(on || wait ? a.activity : (id === "lead" ? a.activity : "Free"))}</span>
+      <span class="since">${(on || wait) && a.since ? dur(Math.max(0, (S.live ? now : S.tLast) - a.since)) : ""}</span></div>`;
+  }).join("");
+  $("#board").innerHTML = rows;
+  const tome = $("#tome");
+  if (S.lastToBoss){ tome.style.display = ""; tome.innerHTML = `<b>Lead → you:</b> ${esc(S.lastToBoss)}`; } else tome.style.display = "none";
 
   // roster
   $("#roster").innerHTML = Object.keys(AGENTS).map(id => {
-    const a = AGENTS[id], s = A[id];
+    const a = AGENTS[id], s = A[id], f = fatigueOf(s);
     const st = s.status === "working" ? "working" : s.status === "waiting" ? "waiting" : "";
-    return `<div class="card ${S.filter===id?"sel":""}" data-id="${id}">
-      <div class="av" style="background:${a.hex}">${a.init}<b class="${st}"></b></div>
-      <div style="min-width:0"><div class="nm">${a.name} <span class="badge ${s.opus?"opus":""}">${esc(s.opus?"opus":s.model)}</span></div>
-        <div class="act" dir="auto" title="${esc(s.activity)}">${esc(s.activity)}</div></div>
-      <div class="tok">${s.tokens ? "~"+fmtTok(s.tokens)+"<br>tokens" : ""}</div></div>`;
+    return `<div class="card ${S.filter === id ? "sel" : ""}" data-id="${id}">
+      <div class="av">${avatarSVG(id)}<b class="${st}"></b></div>
+      <div><div class="nm">${a.name} <span class="badge ${s.opus ? "opus" : ""}">${esc(s.opus ? "opus" : s.model)}</span></div>
+        <div class="act" dir="auto" title="${esc(s.activity)}">${esc(s.activity)}</div>
+        <div class="fat" title="Context used: ${fmtTok(s.context)} of ${fmtTok(CONTEXT_LIMIT)} tokens">Fatigue <span class="m"><i style="width:${f}%;background:${fatColor(f)}"></i></span> ${f}%</div></div>
+      <div class="tok">${s.tokens ? "~" + fmtTok(s.tokens) + "<br>tokens" : ""}</div></div>`;
   }).join("");
   $("#roster").querySelectorAll(".card").forEach(c => c.onclick = () => setFilter(c.dataset.id));
 
-  // phases
-  $("#phases").innerHTML = PHASES.map((p, i) => `<div class="phase ${i===S.phase?"now":i<S.phase?"done":""}">${p}</div>`).join("");
-
-  // task
-  const evs = S.events.filter(e => e.session === S.current);
-  const sess = S.sessions.get(S.current);
-  $("#taskTitle").textContent = sess?.task || (evs.length ? "Untitled session" : "No activity yet");
-  if (evs.length){
-    const t0 = new Date(evs[0].ts), t1 = new Date(evs[evs.length-1].ts);
-    const mins = Math.max(0, Math.round((t1 - t0) / 60000));
-    const total = Object.values(A).reduce((n, a) => n + (a.tokens||0), 0);
-    $("#taskMeta").innerHTML = `<span class="chip">${evs.some(e=>e.remote) ? "☁ Cloud" : "Mac"}</span>
-      <span class="chip">${hhmm(evs[0].ts)} · ${mins} min</span>${total?`<span class="chip">~${fmtTok(total)} tokens</span>`:""}`;
-  } else $("#taskMeta").innerHTML = "";
-
   // feed
-  const label = (id) => AGENTS[id]?.name || (id === "user" ? "You" : id || "?");
-  const color = (id) => AGENTS[id]?.hex || (id === "user" ? "#ff5fa2" : "#8b96a8");
   let items = evs.filter(e => e.kind !== "tokens" && e.kind !== "session");
   if (!S.showTools && !S.filter) items = items.filter(e => e.kind !== "tool");
   if (S.filter) items = items.filter(e => e.agent === S.filter || e.target === S.filter);
@@ -565,18 +680,28 @@ function render(){
     const cls = e.kind === "question" || e.kind === "waiting" ? "q" : e.kind === "verdict" ? (/PASS/.test(e.detail) ? "pass" : "fail") : e.kind === "tool" ? "tool" : "";
     const arrow = e.target ? ` <span style="color:var(--muted)">→</span> <span class="who" style="color:${color(e.target)}">${esc(label(e.target))}</span>` : "";
     const opus = /opus/i.test(e.model||"") ? ` <span class="badge opus">opus</span>` : "";
-    const verb = {question:"asks", verdict:"verdict", report:"reports", delegate:"", waiting:"needs you", idle:""}[e.kind] ?? "";
+    const verb = {question:"asks", verdict:"verdict", report:"reports", waiting:"needs you"}[e.kind] ?? "";
     return `<li class="${cls}"><span class="t">${hhmm(e.ts)}</span><div><span class="who" style="color:${color(e.agent)}">${esc(label(e.agent))}</span>${arrow}${opus}
-      <div class="d" dir="auto">${verb?`<span style="color:var(--muted)">${verb}: </span>`:""}${esc(e.detail)}</div></div></li>`;
+      <div class="d" dir="auto">${verb ? `<span style="color:var(--muted)">${verb}: </span>` : ""}${esc(e.detail)}</div></div></li>`;
   }).join("") : `<li class="empty">Nothing here yet. Send the Lead a task from your phone or Mac.</li>`;
 }
+function tick(){
+  const big = $("#etaBig"), lbl = $("#etaLbl"), p = progress();
+  $("#pct").textContent = Math.round(p * 100) + "%";
+  $("#barFill").style.width = Math.round(p * 100) + "%";
+  if (!S.t0){ big.textContent = "--:--"; lbl.textContent = "No assignment yet"; return; }
+  if (S.done){ big.textContent = mmss(S.doneDur); lbl.textContent = "Delivered · total working time"; return; }
+  if (S.waiting){ big.textContent = "PAUSED"; lbl.textContent = "Waiting for your reply · clock stopped"; return; }
+  if (!S.finishAt){ big.textContent = "--:--"; lbl.textContent = "Estimating after the first handoff…"; return; }
+  const left = S.finishAt - (S.live ? Date.now() : S.tLast);
+  if (left > 0){ big.textContent = mmss(left); lbl.textContent = "Estimated time left"; }
+  else { big.textContent = "+" + mmss(-left); lbl.textContent = "Taking longer than estimated"; }
+}
 function setFilter(id){ S.filter = S.filter === id ? null : id; render(); }
-
 function renderSessions(){
-  const sel = $("#sess");
   const list = [...S.sessions.values()].sort((a, b) => b.firstId - a.firstId);
-  sel.innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(clip(s.task || "Session " + s.id.slice(0, 6), 42))} · ${hhmm(s.ts)}</option>`).join("") || `<option>No assignments yet</option>`;
-  if (S.current) sel.value = S.current;
+  $("#sess").innerHTML = list.map(s => `<option value="${esc(s.id)}">${esc(clip(s.task || "Session " + s.id.slice(0, 6), 42))} · ${hhmm(s.ts)}</option>`).join("") || `<option>No assignments yet</option>`;
+  if (S.current) $("#sess").value = S.current;
 }
 
 // ------------------------------------------------------------------ ingest
@@ -585,11 +710,13 @@ function ingest(newEvents, animateNew){
   for (const ev of newEvents){
     S.events.push(ev);
     let s = S.sessions.get(ev.session);
-    if (!s){ s = {id: ev.session, task: ev.task, ts: ev.ts, firstId: ev._n}; S.sessions.set(ev.session, s); if (S.follow && S.current !== ev.session){ S.current = ev.session; switched = true; resetAgents(); S.queue = []; } }
+    if (!s){ s = {id:ev.session, task:ev.task, ts:ev.ts, firstId:ev._n}; S.sessions.set(ev.session, s);
+      if (S.follow && S.current !== ev.session){ S.current = ev.session; switched = true; } }
     if (ev.task) s.task = ev.task;
-    if (ev.session === S.current) applyEvent(ev, animateNew && !switched);
+    if (ev.session === S.current && !switched) applyEvent(ev, animateNew);
   }
   if (switched) rebuildCurrent();
+  if (animateNew) S.live = true;
   renderSessions(); render(); pump();
 }
 function rebuildCurrent(){
@@ -602,27 +729,23 @@ const norm = (e) => ({...e, _n: ++seq, ts: e.ts || e.created_at || new Date().to
 
 // ------------------------------------------------------------------ sources
 const CFG_KEY = "teamOffice.cfg";
-const cfg = Object.assign({source:"demo", url:"", key:"", localPath:"../.team-events.jsonl"}, JSON.parse(localStorage.getItem(CFG_KEY) || "{}"));
+let cfg = {source:"demo", url:"", key:"", localPath:"../.team-events.jsonl"};
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || "{}")); } catch {}
 const PUBLIC_URL = "https://nissim-boaz.github.io/ai-engineering-team-office/";
-try { // one-tap connect: a link or QR carrying #u=<url>&k=<publishable key>
+try { // one-tap connect: #u=<url>&k=<publishable key>; kept in the address bar so a Home Screen icon keeps it
   const h = new URLSearchParams(location.hash.slice(1));
-  if (h.get("u") && h.get("k")){
-    Object.assign(cfg, {source:"supabase", url:h.get("u"), key:h.get("k")});
-    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-    // The link is kept in the address bar on purpose: a Home Screen icon saved from it
-    // gets its own storage on iPhone, so it must carry the connection itself.
-  }
+  if (h.get("u") && h.get("k")){ Object.assign(cfg, {source:"supabase", url:h.get("u"), key:h.get("k")}); localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); }
 } catch {}
-const qp = new URLSearchParams(location.search); if (qp.has("demo")) cfg.source = "demo";
+if (new URLSearchParams(location.search).has("demo")) cfg.source = "demo";
 let timer = null, demoRun = 0;
-function setLive(state, text){ const l = $("#live"); l.className = "live " + state; $("#liveText").textContent = text; }
+function setLive(state, text){ $("#live").className = "live " + state; $("#liveText").textContent = text; }
 
 async function pollSupabase(first){
   const base = cfg.url.replace(/\/+$/, "") + "/rest/v1/team_events";
-  const q = first ? `?select=*&order=id.desc&limit=1500` : `?select=*&id=gt.${S.lastId}&order=id.asc&limit=500`;
+  const q = first ? "?select=*&order=id.desc&limit=1500" : `?select=*&id=gt.${S.lastId}&order=id.asc&limit=500`;
   const headers = {apikey: cfg.key};
-  if (cfg.key.startsWith("eyJ")) headers.Authorization = "Bearer " + cfg.key; // legacy anon JWT
-  const r = await fetch(base + q, {headers, cache: "no-store"});
+  if (cfg.key.startsWith("eyJ")) headers.Authorization = "Bearer " + cfg.key;
+  const r = await fetch(base + q, {headers, cache:"no-store"});
   if (!r.ok) throw new Error("HTTP " + r.status);
   let rows = await r.json(); if (first) rows.reverse();
   if (rows.length){ S.lastId = rows[rows.length-1].id; ingest(rows.map(norm), !first); }
@@ -637,24 +760,22 @@ async function pollLocal(first){
   localCount = lines.length;
   if (fresh.length) ingest(fresh.map(norm), !first);
 }
-async function startPolling(fn, label){
+function startPolling(fn, text){
   let first = true;
-  const tick = async () => {
-    try { await fn(first); first = false; setLive("on", label); }
-    catch (e) { setLive("err", "offline"); }
-    timer = setTimeout(tick, document.hidden ? 8000 : 2500);
+  const run = async () => {
+    try { await fn(first); first = false; S.live = true; setLive("on", text); } catch { setLive("err", "offline"); }
+    timer = setTimeout(run, document.hidden ? 8000 : 2500);
   };
-  tick();
+  run();
 }
 
 const DEMO = [
   ["user","lead","prompt","HW4: Shortest paths. Implement a Graph class and Dijkstra; analyse complexity."],
   ["lead",null,"tool","Reading playbook.md"],["lead",null,"tool","Writing BRIEF.md"],
-  ["lead","user","waiting","2 questions: allowed libraries? output format?"],
-  ["user","lead","prompt","Standard library only. Return a dict of distances."],
   ["lead","architect","delegate","Design Graph ADT + Dijkstra with complexity proof"],
   ["architect",null,"tool","Reading BRIEF.md"],["architect",null,"tool","$ python3 bench_heap_vs_array.py"],["architect",null,"tool","Writing DESIGN.md"],
   ["architect","lead","report","Binary heap, O((V+E) log V). Graph ABC + adjacency list."],
+  ["architect",null,"tokens","18400|41000"],
   ["lead","developer","delegate","Implement src/graph.py and src/dijkstra.py per DESIGN.md"],
   ["developer",null,"tool","Writing graph.py"],["developer",null,"tool","Writing dijkstra.py"],
   ["developer","lead","question","Negative weights: raise or skip? -> architect"],
@@ -663,6 +784,7 @@ const DEMO = [
   ["lead","developer","delegate","Continue: raise ValueError on negative weights"],
   ["developer",null,"tool","Editing graph.py"],["developer",null,"tool","Running tests"],
   ["developer","lead","report","Implemented; 12 tests pass."],
+  ["developer",null,"tokens","41200|96000"],
   ["lead","qa","delegate","Verify against BRIEF.md, edge cases + property tests"],
   ["qa",null,"tool","Writing test_qa_edges.py"],["qa",null,"tool","Running tests"],["qa",null,"tool","Linting code"],
   ["qa","lead","verdict","FAIL"],
@@ -670,32 +792,27 @@ const DEMO = [
   ["developer",null,"tool","Editing dijkstra.py"],["developer",null,"tool","Running tests"],
   ["developer","lead","report","Fixed: unreachable nodes return inf; stale heap entries skipped."],
   ["lead","qa","delegate","Re-verify the fix"],["qa",null,"tool","Running tests"],
-  ["qa","lead","verdict","PASS"],
+  ["qa","lead","verdict","PASS"],["qa",null,"tokens","9600|38000"],
   ["lead",null,"tool","Writing SOLUTION.md"],["lead",null,"tool","Editing playbook.md"],
-  ["architect",null,"tokens","18400"],["developer",null,"tokens","41200"],["qa",null,"tokens","9600"],["lead",null,"tokens","22800"],
-  ["lead",null,"idle","Solution ready in assignments/2026-12-08-hw4"],
+  ["lead","user","idle","Dijkstra is ready: 27 tests pass, O((V+E) log V). Branch: claude/hw4-dijkstra."],
+  ["lead",null,"tokens","22800|318000"],
 ];
 async function runDemo(){
-  const run = ++demoRun;
-  setLive("on", "demo");
+  const run = ++demoRun; setLive("on", "demo");
   while (run === demoRun){
-    const session = "demo-" + Date.now().toString(36);
-    const task = "HW4: Shortest paths (Graph + Dijkstra)";
+    const session = "demo-" + Date.now().toString(36), task = "HW4: Shortest paths (Graph + Dijkstra)";
     ingest([norm({session, task, agent:"lead", kind:"session", detail:"start", ts:new Date().toISOString()})], true);
     for (const [agent, target, kind, detail, model] of DEMO){
       if (run !== demoRun) return;
-      const delay = kind === "tool" ? 1300 : kind === "tokens" ? 120 : 2200;
-      await sleep(delay);
+      await sleep(kind === "tool" ? 1300 : kind === "tokens" ? 150 : 2200);
       while (S.queue.length > 1 && run === demoRun) await sleep(200);
-      ingest([norm({session, task, agent, target, kind, detail, model: model || (kind==="delegate" ? AGENTS[target]?.model : null), ts:new Date().toISOString(), remote:true})], true);
-      if (kind === "prompt" && detail.startsWith("Standard")) await sleep(400);
+      ingest([norm({session, task, agent, target, kind, detail, model: model || (kind === "delegate" ? AGENTS[target]?.model : null), ts:new Date().toISOString(), remote:true})], true);
     }
-    await sleep(9000);
+    await sleep(10000);
   }
 }
-
 function start(){
-  clearTimeout(timer); demoRun++; S.events = []; S.sessions.clear(); S.current = null; S.lastId = 0; localCount = 0; resetAgents();
+  clearTimeout(timer); demoRun++; S.events = []; S.sessions.clear(); S.current = null; S.lastId = 0; S.live = false; localCount = 0; resetAgents();
   for (const id in AGENTS) place(id, AGENTS[id].home, 0);
   render(); renderSessions();
   if (cfg.source === "supabase" && cfg.url && cfg.key) startPolling(pollSupabase, "live");
@@ -704,29 +821,28 @@ function start(){
 }
 
 // ------------------------------------------------------------------ UI wiring
-$("#sess").onchange = (e) => { S.current = e.target.value; const newest = [...S.sessions.values()].sort((a,b)=>b.firstId-a.firstId)[0]; S.follow = newest && newest.id === S.current; rebuildCurrent(); render(); };
+$("#sess").onchange = (e) => { S.current = e.target.value; const newest = [...S.sessions.values()].sort((a, b) => b.firstId - a.firstId)[0]; S.follow = !!newest && newest.id === S.current; rebuildCurrent(); render(); };
 $("#showTools").onchange = (e) => { S.showTools = e.target.checked; render(); };
 const dlg = $("#settings"), form = $("#settingsForm");
 function syncFields(){ const v = $("#srcSel").value; $("#sbFields").style.display = v === "supabase" ? "" : "none"; $("#lfFields").style.display = v === "local" ? "" : "none"; }
 function renderQR(){
-  const box = $("#phoneBox"), qr = $("#qr");
-  const ok = cfg.url && cfg.key && window.QRCode;
-  box.style.display = ok ? "" : "none";
-  if (!ok) return;
-  qr.innerHTML = "";
-  new QRCode(qr, {text: `${PUBLIC_URL}#u=${encodeURIComponent(cfg.url)}&k=${encodeURIComponent(cfg.key)}`, width: 180, height: 180});
+  const ok = cfg.url && cfg.key && window.QRCode; $("#phoneBox").style.display = ok ? "" : "none";
+  if (!ok) return; $("#qr").innerHTML = "";
+  new QRCode($("#qr"), {text:`${PUBLIC_URL}#u=${encodeURIComponent(cfg.url)}&k=${encodeURIComponent(cfg.key)}`, width:180, height:180});
 }
 $("#openSettings").onclick = () => { form.source.value = cfg.source; form.url.value = cfg.url; form.key.value = cfg.key; form.localPath.value = cfg.localPath; syncFields(); renderQR(); dlg.showModal(); };
 $("#srcSel").onchange = syncFields;
 dlg.addEventListener("close", () => {
   if (dlg.returnValue !== "save") return;
-  Object.assign(cfg, {source: form.source.value, url: form.url.value.trim(), key: form.key.value.trim(), localPath: form.localPath.value.trim() || "../.team-events.jsonl"});
-  localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  Object.assign(cfg, {source:form.source.value, url:form.url.value.trim(), key:form.key.value.trim(), localPath:form.localPath.value.trim() || "../.team-events.jsonl"});
+  try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch {}
   start();
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && cfg.source !== "demo"){ clearTimeout(timer); startPolling(cfg.source === "local" ? pollLocal : pollSupabase, cfg.source === "local" ? "live · Mac" : "live"); } });
+setInterval(() => { tick(); if (S.live) render(); }, 1000);
 
 resetAgents(); buildStatic(); start();
+}
 </script>
 </body>
 </html>
